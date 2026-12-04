@@ -57,7 +57,7 @@ return {
 			end,
 		})
 
-		local servers = { "intelephense", "lua_ls", "ts_ls", "twiggy_language_server" }
+		local servers = { "intelephense", "lua_ls", "twiggy_language_server" }
 
 		-- NOTE: `cmd`, `filetypes` and `root_markers` come from nvim-lspconfig's `lsp/*.lua`
 		--  definitions, so only servers needing an override are configured here.
@@ -104,6 +104,8 @@ return {
 		})
 
 		vim.lsp.enable(servers)
+		-- TypeScript 7's compiler provides its own LSP so no need for Mason to install it; the project supplies `tsc`.
+		vim.lsp.enable("tsc")
 
 		-- Install the servers above, plus additional tools (linters, formatters, DAPs)
 		require("mason-tool-installer").setup({
