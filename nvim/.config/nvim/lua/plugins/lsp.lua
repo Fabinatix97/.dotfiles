@@ -15,6 +15,8 @@ return {
 		{ "j-hui/fidget.nvim", opts = {} },
 	},
 	config = function()
+		vim.diagnostic.config({ update_in_insert = true })
+
 		local highlight_augroup = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
 
 		vim.api.nvim_create_autocmd("LspAttach", {
