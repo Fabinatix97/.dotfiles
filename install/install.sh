@@ -103,6 +103,7 @@ bash -c '
   sdk install java 21-tem
   sdk install java 25-tem
   sdk install java 26-tem
+  sdk default java 25-tem
   sdk install maven
 '
 
