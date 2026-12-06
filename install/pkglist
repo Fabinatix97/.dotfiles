@@ -12,6 +12,7 @@ cups-filters
 curl
 fastfetch
 fd
+fnm
 fzf
 ghostscript
 gimp
