@@ -11,7 +11,7 @@ RUN useradd -ms /bin/bash dev \
 USER dev
 WORKDIR /home/dev
 
-RUN git clone https://github.com/Fabinatix97/.dotfiles.git
+RUN git clone https://github.com/fabinatix/.dotfiles.git
 
 ENV USER=dev
 

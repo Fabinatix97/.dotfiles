@@ -48,7 +48,7 @@ ssh -i ~/.ssh/id_ed25519 -T git@github.com || true
 rm -rf "$HOME/.dotfiles"
 
 # Clone and stow dotfiles
-git clone -b main git@github.com:Fabinatix97/.dotfiles.git "$HOME/.dotfiles/"
+git clone -b main git@github.com:fabinatix/.dotfiles.git "$HOME/.dotfiles/"
 cd "$HOME/.dotfiles/"
 git submodule update --init private
 stow btop fastfetch hypr kitty nmtui nvim screenshot starship tmux waybar wofi
@@ -72,7 +72,7 @@ if [[ -f "$rpi_imager_desktop" ]]; then
     "$rpi_imager_desktop" > "$HOME/.local/share/applications/com.raspberrypi.rpi-imager.desktop"
 fi
 
-git clone -b main git@github.com:Fabinatix97/.dotfiles-personal.git "$HOME/.dotfiles-personal/"
+git clone -b main git@github.com:fabinatix/.dotfiles-personal.git "$HOME/.dotfiles-personal/"
 cd "$HOME/.dotfiles-personal/"
 rm -f "$HOME/.bashrc" "$HOME/.bash_profile"
 stow bashrc git fonts onedrive
