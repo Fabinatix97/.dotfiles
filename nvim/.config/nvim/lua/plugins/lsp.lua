@@ -59,7 +59,7 @@ return {
 			end,
 		})
 
-		local servers = { "intelephense", "lua_ls", "twiggy_language_server" }
+		local servers = { "intelephense", "lua_ls", "twiggy_language_server", "vue_ls", "ts_ls" }
 
 		-- NOTE: `cmd`, `filetypes` and `root_markers` come from nvim-lspconfig's `lsp/*.lua`
 		--  definitions, so only servers needing an override are configured here.
@@ -103,6 +103,20 @@ return {
 					},
 				})
 			end,
+		})
+
+		-- vue_ls delegates TypeScript requests to ts_ls; keep it scoped to Vue buffers.
+		vim.lsp.config("ts_ls", {
+			filetypes = { "vue" },
+			init_options = {
+				plugins = {
+					{
+						name = "@vue/typescript-plugin",
+						location = vim.env.MASON .. "/packages/vue-language-server/node_modules/@vue/language-server",
+						languages = { "vue" },
+					},
+				},
+			},
 		})
 
 		vim.lsp.enable(servers)
