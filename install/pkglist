@@ -46,6 +46,7 @@ noto-fonts
 noto-fonts-emoji
 obsidian
 pacman-contrib
+pandoc-cli
 playerctl
 prettier
 python
